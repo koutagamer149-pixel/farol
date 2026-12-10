@@ -1,0 +1,24 @@
+{
+ "name": "FAROL",
+ "short_name": "Farol",
+ "description": "Jogo de ação 3D: reacende os faróis e derrota o Eclipse.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#05080f",
+ "theme_color": "#05080f",
+ "orientation": "landscape",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

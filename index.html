@@ -4,6 +4,8 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Farol</title>
+		<link rel="manifest" href="manifest.json">
+		<meta name="theme-color" content="#05080f">
 		<meta name="claude:search" content="FAROL, um jogo de ação 3D no browser. Pilotas um drone de luz numa ilha à noite, reacendes faróis, escolhes poderes e enfrentas sombras em cinco mapas até ao chefe Eclipse. Estilo twin-stick shooter com néon e nevoeiro.">
 		<style>
 html, body, #canvas {
@@ -236,6 +238,14 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<button id="farol-install" style="display:none;position:fixed;right:14px;bottom:14px;z-index:9;padding:10px 18px;font:600 15px sans-serif;color:#dff6ff;background:#0b1830;border:2px solid #4cc9ff;border-radius:8px;cursor:pointer">Instalar o jogo</button>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+let farolPrompt = null; const ib = document.getElementById('farol-install');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); farolPrompt = e; ib.style.display = 'block'; });
+ib.addEventListener('click', async () => { if (!farolPrompt) return; farolPrompt.prompt(); await farolPrompt.userChoice; farolPrompt = null; ib.style.display = 'none'; });
+window.addEventListener('appinstalled', () => { ib.style.display = 'none'; });
+</script>
+</body>
 </html>
 
