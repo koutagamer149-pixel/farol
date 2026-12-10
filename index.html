@@ -116,11 +116,11 @@ body {
   window.fetch = function(input, init){
     const url = typeof input === 'string' ? input : (input && input.url) || '';
     if (/(^|\/)index\.wasm(\?|$)/.test(url)) {
-      return Promise.all(['index-1.wasm','index-2.wasm'].map(u => realFetch(u).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); })))
+      return Promise.all(['index-1.wasm','index-2.wasm'].map(u => realFetch(u + '?v=1796937376').then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); })))
         .then(parts => new Response(new Blob(parts, {type: 'application/wasm'}), {status: 200, headers: {'Content-Type': 'application/wasm', 'Content-Length': String(39514754)}}));
     }
     if (/(^|\/)index\.pck(\?|$)/.test(url)) {
-      return realFetch('index-pck.txt').then(r => r.text()).then(t => {
+      return realFetch('index-pck.txt?v=1796937376').then(r => r.text()).then(t => {
         const bin = atob(t.trim()); const u8 = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
         return new Response(u8, {status: 200, headers: {'Content-Type': 'application/octet-stream', 'Content-Length': String(u8.length)}});
